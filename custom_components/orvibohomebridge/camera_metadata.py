@@ -11,17 +11,17 @@ from typing import Any
 
 from .device_types import DeviceCategory, classify_device
 
-CAMERA_CATEGORIES = frozenset({DeviceCategory.WIFI_CAMERA, DeviceCategory.CAMERA_NVR})
+CAMERA_CATEGORIES = frozenset({DeviceCategory.WIFI_CAMERA}
 CAMERA_SDK_OPTIONS = ("unknown", "danale", "meari", "ezviz")
 
 
 def camera_sdk_hint(device: dict[str, Any]) -> str:
     """Describe only confirmed type-based branches, without guessing models."""
     category = classify_device(device)
-    if category == DeviceCategory.CAMERA_NVR:
-        return "meari"
+   
     if category != DeviceCategory.WIFI_CAMERA:
         return "unknown"
+       
     camera_type = device.get("camera_type")
     if not isinstance(camera_type, int) or isinstance(camera_type, bool):
         return "unknown"
@@ -47,8 +47,8 @@ def camera_diagnostics(device: dict[str, Any]) -> dict[str, Any]:
         "camera_type": camera_type,
         "camera_sdk_hint": camera_sdk_hint(device),
         "sdk_hint_source": (
-            "device_type" if category == DeviceCategory.CAMERA_NVR
-            else "camera_info_type" if camera_type is not None else "unknown"
+          
+            "camera_info_type" if camera_type is not None else "unknown"
         ),
         "stream_supported": False,
         "hardware_verified": False,
